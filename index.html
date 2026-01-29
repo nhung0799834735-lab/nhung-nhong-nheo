@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Tuyết Nhung | Veterinary Graduate Student</title>
+    <meta name="description" content="Website CV cá nhân của Nguyễn Tuyết Nhung – Học viên Cao học Thú y, chuyên hướng Thú y lâm sàng và chăm sóc thú cưng.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --pastel-green-light: #E8F5E9;
+            --pastel-green: #B7E4C7;
+            --pastel-green-medium: #81C784;
+            --pastel-green-dark: #40916C;
+            --pastel-mint: #B9F6CA;
+            --cream: #F1F8E9;
+            --sage: #74C69D;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pastel-green-light) 100%);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 10px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(15px) rotate(-5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes blob {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-180deg) scale(0); }
+            to { opacity: 1; transform: rotate(0) scale(1); }
+        }
+
+        /* Hero Name Styling */
+        @keyframes nameGlow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(64, 145, 108, 0.5),
+                             0 0 40px rgba(64, 145, 108, 0.3),
+                             0 0 60px rgba(64, 145, 108, 0.2);
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(64, 145, 108, 0.8),
+                             0 0 60px rgba(64, 145, 108, 0.5),
+                             0 0 90px rgba(64, 145, 108, 0.3);
+            }
+        }
+
+        @keyframes nameBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            10%, 30%, 50%, 70%, 90% { transform: translateY(-3px) scale(1.01); }
+            20%, 40%, 60%, 80% { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes letterPop {
+            0% { opacity: 0; transform: translateY(30px) rotate(-10deg); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(64, 145, 108, 0.4),
+                            0 0 40px rgba(64, 145, 108, 0.2),
+                            inset 0 0 20px rgba(183, 228, 199, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(64, 145, 108, 0.6),
+                            0 0 80px rgba(64, 145, 108, 0.4),
+                            inset 0 0 30px rgba(183, 228, 199, 0.5);
+            }
+        }
+
+        .hero-name-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 25px 50px;
+            margin: 20px 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(241, 248, 233, 0.95) 100%);
+            border-radius: 50px;
+            animation: nameBounce 2s ease-in-out infinite, borderGlow 3s ease-in-out infinite;
+        }
+
+        .hero-name-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(135deg, #B7E4C7, #40916C, #74C69D, #B7E4C7);
+            background-size: 300% 300%;
+            border-radius: 55px;
+            z-index: -1;
+            animation: shine 4s linear infinite;
+        }
+
+        .hero-name {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #40916C 0%, #2D6A4F 25%, #1B4332 50%, #2D6A4F 75%, #40916C 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero-name .letter {
+            display: inline-block;
+            animation: letterPop 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-icon {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 2.5rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(64, 145, 108, 0.4));
+        }
+
+        .hero-badge {
+            display: inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-100 to-green-200 rounded-full mb-6;
+            animation: slideInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reveal-rotate {
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-rotate.active {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+
+        /* Decorative Elements */
+        .blob {
+            animation: blob 8s ease-in-out infinite;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-reverse {
+            animation: floatReverse 5s ease-in-out infinite;
+        }
+
+        .pulse-soft {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .heartbeat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(64, 145, 108, 0.3);
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--pastel-green), var(--pastel-green-dark));
+            border-radius: 3px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            width: 20px;
+            height: 20px;
+            background: var(--pastel-green-dark);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(64, 145, 108, 0.3);
+            z-index: 10;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--pastel-green-dark) 0%, #2D6A4F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Decorative items */
+        .leaf {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--pastel-green);
+            opacity: 0.4;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            position: relative;
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            background: linear-gradient(135deg, var(--pastel-green-light), var(--pastel-green-dark));
+            border-radius: 50%;
+            animation: blob 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        /* Typing Effect */
+        .typing {
+            border-right: 3px solid var(--pastel-green-dark);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--pastel-green-dark); }
+            50% { border-color: transparent; }
+        }
+
+        /* Skill Bar Animation */
+        .skill-bar {
+            transition: width 1.5s ease-out;
+        }
+
+        /* Button Effects */
+        .btn-magic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-magic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-magic:hover::before {
+            left: 100%;
+        }
+
+        /* Paw print decoration */
+        .paw {
+            position: absolute;
+            font-size: 1.2rem;
+            color: var(--pastel-green);
+            opacity: 0.3;
+        }
+
+        /* Timeline item hover */
+        .timeline-item {
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        /* Section divider */
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pastel-green), var(--pastel-green-dark));
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+
+        /* Staggered children */
+        .stagger-children > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-children > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-children > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-children > *:nth-child(4) { transition-delay: 0.4s; }
+
+        /* Floating particles around name */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .particle-1 { animation: float 4s ease-in-out infinite 0s; }
+        .particle-2 { animation: floatReverse 3.5s ease-in-out infinite 0.5s; }
+        .particle-3 { animation: float 5s ease-in-out infinite 1s; }
+        .particle-4 { animation: floatReverse 4.5s ease-in-out infinite 1.5s; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Floating Decorations -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="leaf floating" style="top: 10%; left: 5%; animation-delay: 0s;">🌿</div>
+        <div class="leaf floating-reverse" style="top: 20%; right: 10%; animation-delay: 1s;">🍃</div>
+        <div class="leaf floating" style="top: 50%; left: 8%; animation-delay: 2s;">🌱</div>
+        <div class="leaf floating-reverse" style="top: 70%; right: 5%; animation-delay: 1.5s;">🌿</div>
+        <div class="leaf floating" style="top: 85%; left: 15%; animation-delay: 3s;">🍃</div>
+        <div class="leaf floating-reverse" style="top: 40%; right: 15%; animation-delay: 2.5s;">🌱</div>
+        
+        <!-- Paw prints -->
+        <div class="paw floating" style="top: 15%; right: 8%; animation-delay: 0.5s;">🐾</div>
+        <div class="paw floating-reverse" style="top: 45%; left: 3%; animation-delay: 1.8s;">🐾</div>
+        <div class="paw floating" style="top: 75%; right: 12%; animation-delay: 2.2s;">🐾</div>
+        
+        <div class="blob absolute w-64 h-64 bg-gradient-to-br from-green-200/30 to-green-300/20 -top-20 -right-20"></div>
+        <div class="blob absolute w-96 h-96 bg-gradient-to-br from-green-200/20 to-green-300/10 top-1/3 -left-32" style="animation-delay: -4s;"></div>
+        <div class="blob absolute w-72 h-72 bg-gradient-to-br from-green-200/25 to-green-300/15 bottom-20 right-1/4" style="animation-delay: -2s;"></div>
+        
+        <!-- Sparkles -->
+        <div class="sparkle absolute text-2xl" style="top: 30%; left: 20%; animation-delay: 0s;">✨</div>
+        <div class="sparkle absolute text-xl" style="top: 60%; right: 25%; animation-delay: 1s;">✨</div>
+        <div class="sparkle absolute text-2xl" style="top: 80%; left: 30%; animation-delay: 2s;">✨</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-2xl font-bold gradient-text flex items-center gap-2">
+                    <span class="heartbeat">💚</span> NTN
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Trang chủ</a>
+                    <a href="#about" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Giới thiệu</a>
+                    <a href="#education" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Học vấn</a>
+                    <a href="#skills" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Chuyên môn</a>
+                    <a href="#contact" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Liên hệ</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-16 right-0 h-screen w-64 bg-white shadow-xl md:hidden">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-green-600 transition-colors font-medium py-2">Trang chủ</a>
+                <a href="#about" class="text-gray-700 hover:text-green-600 transition-colors font-medium py-2">Giới thiệu</a>
+                <a href="#education" class="text-gray-700 hover:text-green-600 transition-colors font-medium py-2">Học vấn</a>
+                <a href="#skills" class="text-gray-700 hover:text-green-600 transition-colors font-medium py-2">Chuyên môn</a>
+                <a href="#contact" class="text-gray-700 hover:text-green-600 transition-colors font-medium py-2">Liên hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative px-4 pt-20 pb-10">
+        <div class="max-w-4xl mx-auto text-center relative">
+            <!-- Avatar -->
+            <div class="reveal mb-6">
+                <div class="profile-container pulse-soft inline-block">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+                        <div class="w-full h-full bg-gradient-to-br from-green-200 to-green-400 flex items-center justify-center">
+                            <i class="fas fa-user-doctor text-5xl sm:text-6xl text-white/80"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Badge -->
+            <div class="hero-badge">
+                <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-green-700 text-sm font-semibold">✨ Chào mừng đến với trang CV của tôi!</span>
+            </div>
+            
+            <!-- Hero Name with Stunning Effects -->
+            <div class="reveal relative my-8" style="transition-delay: 0.2s;">
+                <!-- Floating particles around name -->
+                <span class="particle particle-1" style="top: -10px; left: 0;">🌿</span>
+                <span class="particle particle-2" style="top: 20px; right: 0;">💚</span>
+                <span class="particle particle-3" style="bottom: -10px; left: 10%;">✨</span>
+                <span class="particle particle-4" style="top: -15px; right: 5%;">🐾</span>
+                
+                <div class="hero-name-wrapper">
+                    <span class="hero-icon">💚</span>
+                    <h1 class="hero-name" id="heroName">
+                        <!-- Letters will be animated via JS -->
+                    </h1>
+                </div>
+            </div>
+            
+            <!-- Title -->
+            <div class="text-xl sm:text-2xl lg:text-3xl text-gray-600 mb-4 reveal" style="transition-delay: 0.3s;">
+                <span id="typingText" class="typing font-medium text-green-700"></span>
+            </div>
+            
+            <!-- Description -->
+            <p class="text-gray-500 mb-8 max-w-2xl mx-auto px-4 reveal text-base sm:text-lg" style="transition-delay: 0.4s;">
+                Học viên Cao học Thú y tại Đại học Cần Thơ. Đam mê thú y lâm sàng và chăm sóc thú cưng.
+                Luôn sẵn sàng học hỏi và đóng góp giá trị cho cộng đồng thú y.
+            </p>
+            
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-4 justify-center reveal" style="transition-delay: 0.5s;">
+                <a href="#contact" class="btn-magic px-8 py-4 bg-gradient-to-r from-green-400 to-green-500 text-white rounded-full font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center gap-2 text-lg">
+                    <i class="fas fa-envelope"></i>Liên hệ tôi
+                </a>
+                <a href="#about" class="btn-magic px-8 py-4 border-3 border-green-400 text-green-600 rounded-full font-bold hover:bg-green-50 transition-all flex items-center gap-2 text-lg">
+                    <i class="fas fa-user"></i>Tìm hiểu thêm
+                </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="flex gap-4 mt-10 justify-center reveal" style="transition-delay: 0.6s;">
+                <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fab fa-facebook text-2xl"></i>
+                </a>
+                <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
+                <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-green-400 rounded-full flex justify-center">
+                <div class="w-1.5 h-3 bg-green-400 rounded-full mt-2 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold gradient-text mb-4 reveal">Giới thiệu bản thân</h2>
+                <div class="section-divider reveal"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal-left">
+                    <div class="relative">
+                        <div class="w-full h-80 sm:h-96 bg-gradient-to-br from-green-100 to-green-200 rounded-3xl shadow-xl overflow-hidden">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i class="fas fa-heart-pulse text-9xl text-green-300/50"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 w-36 h-36 bg-white rounded-2xl shadow-lg flex items-center justify-center floating p-4">
+                            <div class="text-center">
+                                <p class="text-4xl font-bold text-green-600 heartbeat">💚</p>
+                                <p class="text-sm text-gray-600 font-medium">Đam mê thú y</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal-right">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-paw text-green-600"></i>
+                        </span>
+                        Về tôi
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Xin chào! Tôi là <strong>Nguyễn Tuyết Nhung</strong>, sinh ngày <strong>08/06/2003</strong>. 
+                        Hiện tại, tôi đang là học viên <strong>Cao học Thú y</strong> tại <strong>Đại học Cần Thơ</strong>.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Tôi theo đuổi con đường kết hợp giữa <strong>nghiên cứu khoa học</strong> và <strong>thực hành lâm sàng</strong>, 
+                        với mong muốn mang lại giá trị thiết thực trong chăm sóc và điều trị bệnh cho thú cưng.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700 text-sm font-medium">Đại học Cần Thơ</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-birthday-cake text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700 text-sm font-medium">08/06/2003</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-stethoscope text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700 text-sm font-medium">Thú y lâm sàng</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-dog text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700 text-sm font-medium">Chăm sóc thú cưng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Experience Section -->
+    <section id="education" class="py-20 px-4 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold gradient-text mb-4 reveal">Học vấn & Kinh nghiệm</h2>
+                <div class="section-divider reveal"></div>
+            </div>
+            
+            <div class="relative pl-12">
+                <!-- Timeline Line -->
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-10 stagger-children">
+                    <!-- Education -->
+                    <div class="timeline-item relative reveal-left">
+                        <div class="timeline-dot top-2"></div>
+                        <div class="card-hover bg-white p-6 rounded-2xl shadow-lg ml-4">
+                            <span class="inline-block px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium mb-3">
+                                <i class="fas fa-graduation-cap mr-1"></i> Học vấn
+                            </span>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Học viên Cao học Thú y</h3>
+                            <p class="text-green-600 font-medium mb-3 flex items-center gap-2">
+                                <i class="fas fa-university"></i> Đại học Cần Thơ
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                Đang theo học chương trình Cao học với định hướng chuyên sâu về thú y lâm sàng 
+                                và nghiên cứu khoa học trong lĩnh vực thú y.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience -->
+                    <div class="timeline-item relative reveal-right">
+                        <div class="timeline-dot top-2"></div>
+                        <div class="card-hover bg-white p-6 rounded-2xl shadow-lg ml-4">
+                            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-3">
+                                <i class="fas fa-briefcase mr-1"></i> Kinh nghiệm làm việc
+                            </span>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Nhân viên Thú y</h3>
+                            <p class="text-green-600 font-medium mb-3 flex items-center gap-2">
+                                <i class="fas fa-hospital"></i> Phòng khám Thú y Thịnh Phát – Bạc Liêu
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                Thực hiện các công việc khám chữa bệnh, chăm sóc và điều trị cho thú cưng. 
+                                Trực tiếp tham gia vào quy trình lâm sàng và tư vấn cho chủ thú cưng.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold gradient-text mb-4 reveal">Chuyên môn & Định hướng</h2>
+                <div class="section-divider reveal"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Professional Field -->
+                <div class="reveal-left">
+                    <div class="card-hover bg-white p-8 rounded-3xl shadow-lg h-full">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i class="fas fa-stethoscope text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Lĩnh vực chuyên môn</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">🩺</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Thú y lâm sàng</h4>
+                                    <p class="text-sm text-gray-600">Khám chữa bệnh và thực hành lâm sàng</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">🐾</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Chăm sóc thú cưng</h4>
+                                    <p class="text-sm text-gray-600">Điều trị bệnh trên thú cưng</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">🔬</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Nghiên cứu khoa học</h4>
+                                    <p class="text-sm text-gray-600">Nghiên cứu và phát triển kiến thức</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Career Goals -->
+                <div class="reveal-right">
+                    <div class="card-hover bg-white p-8 rounded-3xl shadow-lg h-full">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i class="fas fa-bullseye text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Mục tiêu nghề nghiệp</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">📈</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Nâng cao chuyên môn</h4>
+                                    <p class="text-sm text-gray-600">Không ngừng học hỏi và phát triển tay nghề</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">🔗</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Kết hợp nghiên cứu</h4>
+                                    <p class="text-sm text-gray-600">Kết hợp giữa nghiên cứu và thực hành</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
+                                <span class="text-2xl">🌱</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Phát triển bền vững</h4>
+                                    <p class="text-sm text-gray-600">Gắn bó lâu dài với lĩnh vực thú y</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skills Tags -->
+            <div class="mt-12 reveal-scale">
+                <div class="card-hover bg-white p-8 rounded-3xl shadow-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 text-center flex items-center justify-center gap-2">
+                        <i class="fas fa-star text-green-500"></i> Kỹ năng & Sở thích
+                    </h3>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-medium hover:bg-green-200 transition-colors flex items-center gap-2">
+                            <i class="fas fa-heart-pulse"></i> Chăm sóc động vật
+                        </span>
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-medium hover:bg-green-200 transition-colors flex items-center gap-2">
+                            <i class="fas fa-microscope"></i> Nghiên cứu
+                        </span>
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-medium hover:bg-green-200 transition-colors flex items-center gap-2">
+                            <i class="fas fa-users"></i> Giao tiếp
+                        </span>
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-medium hover:bg-green-200 transition-colors flex items-center gap-2">
+                            <i class="fas fa-book-open"></i> Tự học
+                        </span>
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-medium hover:bg-green-200 transition-colors flex items-center gap-2">
+                            <i class="fas fa-hand-holding-heart"></i> Yêu động vật
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold gradient-text mb-4 reveal">Liên hệ với tôi</h2>
+                <div class="section-divider reveal"></div>
+                <p class="text-gray-600 mt-4 max-w-xl mx-auto reveal">Bạn có câu hỏi hoặc muốn kết nối? Hãy liên hệ với tôi!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Contact Info Cards -->
+                <div class="space-y-4 reveal-left">
+                    <div class="card-hover flex items-center gap-4 p-5 bg-white rounded-2xl shadow-lg">
+                        <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-user text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Họ tên</p>
+                            <p class="text-gray-800 font-semibold">Nguyễn Tuyết Nhung</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover flex items-center gap-4 p-5 bg-white rounded-2xl shadow-lg">
+                        <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-birthday-cake text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Ngày sinh</p>
+                            <p class="text-gray-800 font-semibold">08/06/2003</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover flex items-center gap-4 p-5 bg-white rounded-2xl shadow-lg">
+                        <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-stethoscope text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Lĩnh vực</p>
+                            <p class="text-gray-800 font-semibold">Thú y</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover flex items-center gap-4 p-5 bg-white rounded-2xl shadow-lg">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-university text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Đơn vị</p>
+                            <p class="text-gray-800 font-semibold">Đại học Cần Thơ</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="reveal-right">
+                    <div class="bg-white p-8 rounded-3xl shadow-xl h-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                            <i class="fas fa-envelope text-green-500"></i> Gửi tin nhắn
+                        </h3>
+                        <form id="contactForm" class="space-y-5">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Họ tên</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all" placeholder="Nhập họ tên của bạn">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all" placeholder="Nhập email của bạn">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Tin nhắn</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all resize-none" placeholder="Nhập tin nhắn của bạn"></textarea>
+                            </div>
+                            <button type="submit" class="btn-magic w-full py-4 bg-gradient-to-r from-green-400 to-green-500 text-white rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="mt-12 text-center reveal-scale">
+                <p class="text-gray-600 mb-4">Kết nối với tôi qua mạng xã hội:</p>
+                <div class="flex gap-4 justify-center">
+                    <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                        <i class="fab fa-facebook text-2xl"></i>
+                    </a>
+                    <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                    <a href="#" class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                        <i class="fab fa-zalo text-2xl"></i>
+                    </a>
+                    <a class="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-all transform hover:scale-110">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 bg-gradient-to-r from-green-500 to-green-600">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <span class="text-3xl heartbeat">💚</span>
+                <span class="text-white text-2xl font-bold">Nguyễn Tuyết Nhung</span>
+            </div>
+            <p class="text-white/90 mb-2">Học viên Cao học Thú y | Đại học Cần Thơ</p>
+            <p class="text-white/80 text-sm">© 2024 Made with <i class="fas fa-heart text-red-300"></i> for animals</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-green-500 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-green-600 hover:scale-110 z-50 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Animate Name Letters
+        const heroName = document.getElementById('heroName');
+        const fullName = 'Nguyễn Tuyết Nhung';
+        
+        heroName.innerHTML = fullName.split('').map((letter, index) => {
+            const delay = index * 0.08;
+            return `<span class="letter" style="animation-delay: ${delay}s;">${letter === ' ' ? '&nbsp;' : letter}</span>`;
+        }).join('');
+
+        // Typing Effect
+        const typingTexts = [
+            'Học viên Cao học Thú y', 
+            'Đại học Cần Thơ', 
+            'Chuyên ngành Thú y lâm sàng', 
+            'Yêu động vật 💚'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeEffect() {
+            const currentText = typingTexts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typingTexts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+
+        setTimeout(typeEffect, 1500);
+
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-rotate');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const button = contactForm.querySelector('button[type="submit"]');
+            const originalContent = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Đã gửi!';
+            button.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                button.innerHTML = originalContent;
+                button.classList.remove('bg-green-600');
+                contactForm.reset();
+            }, 3000);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const leaves = document.querySelectorAll('.leaf, .paw');
+            
+            leaves.forEach((leaf, index) => {
+                const speed = 0.1 + (index * 0.02);
+                leaf.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
